@@ -21,7 +21,7 @@ jobs:
 
   guard:
     needs: build_wheel
-    uses: OpenVoiceOS/gh-automations/.github/workflows/redistribution-guard.yml@feat/redistribution-guard
+    uses: OpenVoiceOS/gh-automations/.github/workflows/redistribution-guard.yml@dev
     with:
       artifact_name: dist
       scan_paths: dist
