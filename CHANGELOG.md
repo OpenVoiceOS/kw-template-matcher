@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.11a2](https://github.com/OpenVoiceOS/kw-template-matcher/tree/0.1.11a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/kw-template-matcher/compare/0.1.11a1...0.1.11a2)
+
+**Merged pull requests:**
+
+- ci: call the redistribution guard from dev [\#51](https://github.com/OpenVoiceOS/kw-template-matcher/pull/51) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.11a1](https://github.com/OpenVoiceOS/kw-template-matcher/tree/0.1.11a1) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/kw-template-matcher/compare/0.1.10a2...0.1.11a1)
