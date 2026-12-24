@@ -33,7 +33,14 @@ The repository has no lint workflow.
 python3 docs/check_examples.py
 ```
 
-It compares the examples and tables in `README.md` and `docs/` with the source and the tests. It needs only the standard library, with Python 3.11 or later for `tomllib`. No workflow runs it.
+It compares these items in `README.md` and `docs/` with the source and the tests:
+
+- the printed outputs in the Python blocks
+- the signatures in `docs/api.md`
+- the plugin entry point
+- the bus topics and the registration field names
+
+It does not check other text, for example the `active` key, the syntax table or the `expand_slots` example. It needs only the standard library, with Python 3.11 or later for `tomllib`. No workflow runs it.
 
 ## Rules that the tests enforce
 
@@ -41,9 +48,9 @@ It compares the examples and tables in `README.md` and `docs/` with the source a
 - `predict` gives a score from 0 to 1.
 - Literal words match with no regard to letter case. A slot value keeps the case of the utterance.
 - A malformed template never stops the registration of the other templates.
-- Skip and rejection warnings name the skill, the intent, the language and the topic.
+- A skip warning names the skill, the intent, the language and the topic. A rejection warning names the skill and the language.
 - `transform` does not overwrite a slot that the engine set. A `None` value counts as unset.
-- A slot blacklist compares the whole value, for one language and one intent.
+- A slot blacklist compares the whole value and applies to one language.
 - Registration calls no deprecated `ovos-utils` helper.
 
 ## Release

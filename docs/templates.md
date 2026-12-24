@@ -45,6 +45,7 @@ print(expand_template("[(this|that) is optional]"))
 - **Spaces.** `expand_template` keeps the spaces inside a sentence. Put the space inside the brackets: `turn [the ]light on`. The form `turn [the] light on` gives `turn  light on`, with two spaces. An utterance with one space does not match that sentence.
 - **Nested optional segments.** Do not put `[...]` inside `[...]`. The outer brackets stay in the sentences as text.
 - **Slot names.** A slot name holds letters, digits and underscores. It does not start with a digit.
+- **Repeated slot names.** For `TemplateMatcher`, use each slot name only one time in a sentence. A sentence with a repeated name makes each later call to `match` or `predict` on that matcher raise `re.error`.
 - **Wildcard.** `simplematch` reads `*` in a template as any text. It gives no slot.
 
 The OVOS plugin expands each template with `ovos-spec-tools`, which has different rules. See [the plugin page](opm-plugin.md).
