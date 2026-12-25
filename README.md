@@ -1,121 +1,76 @@
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/TigreGotico/kw-template-matcher)
+# KeywordTemplateMatcher
+<!-- agent-hint
+covers: what the library does, install, quickstart, the OVOS plugin, links into docs/
+source: kw_template_matcher/__init__.py, kw_template_matcher/opm.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-# 🧩 KeywordTemplateMatcher
+KeywordTemplateMatcher is a Python library for sentence templates with slots. It expands a template into each sentence that the template describes. It also reads the slot values from an utterance that matches a template. The package includes an [OpenVoiceOS](https://github.com/OpenVoiceOS) intent transformer plugin.
 
-A lightweight Python utility for expanding and matching natural language templates with **slots**, **optional phrases**, and **alternatives**. It supports fuzzy matching and slot extraction, making it ideal for prototyping NLU systems, voice assistants, or rule-based query matching.
-
----
-
-## 🔧 Features
-
-- ✅ Template expansion with:
-    - Optional phrases (`[optional]`)
-    - Alternatives (`(choice1|choice2)`)
-    - Slots (`{slot_name}`)
-- ✅ Slot substitution with provided dictionaries
-- ✅ Fuzzy matching with confidence scoring using `rapidfuzz`
-- ✅ Simple template structure, extensible for any language/grammar rules
-- ✅ Built-in integration with `simplematch` for fuzzy slot matching
-
----
-
-## 📦 Installation
+## Install
 
 ```bash
-pip install keyword-template-matcher
+uv pip install --prerelease=allow keyword-template-matcher
 ```
 
----
+The newest stable release does not have the behaviour that these pages describe, so allow prereleases.
 
-## 🚀 Usage
+## Quickstart
 
-### 1. Expanding a Template with Slots
+A template has `{slot}` names, `[optional]` text and `(a|b)` alternatives.
 
 ```python
-from kw_template_matcher import expand_slots
+from kw_template_matcher import expand_template
 
-template = "change [the ]brightness to {brightness_level} and color to {color_name}"
-slots = {
-    "brightness_level": ["low", "medium", "high"],
-    "color_name": ["red", "green", "blue"]
-}
-
-for sentence in expand_slots(template, slots):
-    print(sentence)
+print(expand_template("[hello,] (call me|my name is) {name}"))
+# ['call me {name}', 'hello, call me {name}', 'hello, my name is {name}', 'my name is {name}']
 ```
 
-**Output:**
-
-```
-change the brightness to low and color to red
-change brightness to high and color to blue
-... (all combinations)
-```
-
----
-
-### 2. Template Matching
+`TemplateMatcher` stores templates and returns the slot values of the best match.
 
 ```python
 from kw_template_matcher import TemplateMatcher
 
 matcher = TemplateMatcher()
-matcher.add_templates([
-    "[hello,] (call me|my name is) {name}",
-    "tell me a [{joke_type}] joke"
-])
+matcher.add_templates(["play {query}", "play {query} on {device}"])
 
-query = "hello, my name is Alice"
-results = matcher.match(query)
-
-for match in results:
-    print(match)
+print(matcher.match("play jazz on spotify"))
+# {'query': 'jazz', 'device': 'spotify'}
 ```
 
----
+A match is not fuzzy. The utterance must hold each literal word of one sentence that the template describes.
 
-## 🧠 How It Works
+## OpenVoiceOS
 
-### Template Syntax
+The plugin adds slot values to an intent match before the skill receives it. It takes the templates from the intent registrations on the bus. The default configuration of `ovos-config` already has this entry. In `mycroft.conf` it is:
 
-| Syntax      | Description                              |
-|-------------|------------------------------------------|
-| `{slot}`    | Placeholder to be replaced with values   |
-| `[optional]`| Optional word or phrase                  |
-| `(a\|b\|c)`   | Alternatives - only one is chosen        |
-
-
----
-
-## 🧪 Test Example Templates
-
-```python
-templates = [
-    "[hello,] (call me|my name is) {name}",
-    "tell me a [{joke_type}] joke",
-    "play {query} [in ({device_name}|{skill_name}|{zone_name})]"
-]
+```json
+{
+  "intent_transformers": {
+    "ovos-keyword-template-matcher": {}
+  }
+}
 ```
 
-Produces expansions like:
+See [the plugin page](docs/opm-plugin.md) for the rules and the limits.
 
-```
-- call me {name}
-- hello, my name is {name}
-- tell me a {joke_type} joke
-- play {query}
-- play {query} in {device_name}
-```
+## Documentation
 
----
+| Page | What you get there |
+|---|---|
+| [Templates](docs/templates.md) | the template syntax, expansion, and sentence generation |
+| [Matching](docs/matching.md) | how a match works, how the scores rank, and the limits |
+| [API reference](docs/api.md) | each public class and function |
+| [OVOS plugin](docs/opm-plugin.md) | configuration, bus topics, and slot rules |
+| [Examples](examples/) | scripts that you can run |
+| [OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/intent-transformers/) | intent transformers in OpenVoiceOS |
 
-## 🤝 Contributions
+## Credits
 
-PRs, issues, and suggestions welcome! Feel free to open an issue or submit a pull request if you'd like to improve the matcher.
+[simplematch](https://github.com/tfeldmann/simplematch) by Thomas Feldmann does the slot extraction. JarbasAI is the author of this package.
 
----
+## License
 
-## 💬 Acknowledgements
-
-- [`rapidfuzz`](https://github.com/maxbachmann/RapidFuzz) for fast fuzzy matching
-- [`simplematch`](https://github.com/OpenVoiceOS/simplematch) for lightweight template parsing
+MIT, as `pyproject.toml` declares. The repository has no license file.
