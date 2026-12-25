@@ -34,6 +34,8 @@ print(plugin.transform(match).match_data)
 
 ## Install and enable
 
+The plugin needs `ovos-bus-client` 2.11.1a1 or later. The stable release of `ovos-core` accepts only versions below 2.0.0. Thus, use a prerelease of `ovos-core`.
+
 1. Run `uv pip install --prerelease=allow keyword-template-matcher` in the environment that runs `ovos-core`.
 2. If an older version is already there, add `--upgrade` to the command.
 3. Restart `ovos-core`.
@@ -52,13 +54,13 @@ The `plugins` extra of `ovos-core` also installs the package. The service loads 
 |---|---|---|
 | `active` | `true` | `false` stops the load of the plugin |
 
-The plugin reads no setting of its own. `ovos-plugin-manager` reads `active`. An `order` list in the same section runs only the plugins that it names.
+The plugin reads no setting of its own. The transformer service reads `active`. `ovos-core` 2.5.5a2 and later also read an `order` list in the same section. Such a list runs only the plugins that it names. The stable release of `ovos-core` does not read `order`.
 
 | Entry point group | Entry point name | Priority | Internal name |
 |---|---|---|---|
 | `opm.transformer.intent` | `ovos-keyword-template-matcher` | 1 | `keyword-templates` |
 
-A transformer with a lower priority number runs first. Use the entry point name in `mycroft.conf`.
+`ovos-core` 2.5.5a2 and later run a lower priority number first. The stable release of `ovos-core` runs the highest number first. Use the entry point name in `mycroft.conf`.
 
 ## Registration
 

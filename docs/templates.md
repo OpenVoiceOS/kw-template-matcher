@@ -31,7 +31,7 @@ print(expand_template("play {query} [in ({device_name}|{skill_name}|{zone_name})
 
 `expand_template` returns a sorted list with no duplicates. It keeps each `{slot}` as text. It removes the spaces at the start and at the end of each sentence.
 
-An optional segment can hold alternatives. A segment that is all optional gives an empty sentence.
+An optional segment can hold alternatives. A template that is all optional also gives an empty sentence.
 
 ```python
 from kw_template_matcher import expand_template

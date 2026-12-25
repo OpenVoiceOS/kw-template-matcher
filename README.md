@@ -40,7 +40,7 @@ print(matcher.match("play jazz on spotify"))
 # {'query': 'jazz', 'device': 'spotify'}
 ```
 
-A match is not fuzzy. Each literal word of the template must be in the utterance.
+A match is not fuzzy. The utterance must hold each literal word of one sentence that the template describes.
 
 ## OpenVoiceOS
 
